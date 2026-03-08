@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Issues Tracker</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-800">
+    <section
+      id="loginPage"
+      class="min-h-screen flex items-center justify-center px-4 py-8"
+    >
+      <div
+        class="w-full max-w-xl rounded-3xl bg-white px-6 py-8 shadow-[0_20px_50px_rgba(15,23,42,0.07)] sm:px-10"
+      >
+        <div
+          class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-slate-900 text-5xl text-white"
+        >
+          <i class="fa-brands fa-github"></i>
+        </div>
+        <div class="text-center">
+          <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">
+            GitHub Issues Tracker
+          </h1>
+          <p class="mt-3 text-lg text-slate-600">
+            Sign in to manage your issues
+          </p>
+        </div>
+        <form id="loginForm" class="mt-8 space-y-4">
+          <div>
+            <label
+              for="username"
+              class="mb-2 block text-base font-semibold text-slate-800"
+              >Username</label
+            ><input
+              id="username"
+              type="text"
+              placeholder="Enter Username"
+              class="input input-bordered h-13 w-full rounded-lg border-slate-300 bg-white"
+              required
+            />
+            <p class="mt-2 text-sm font-semibold text-violet-600">
+              Default: admin
+            </p>
+          </div>
+          <div>
+            <label
+              for="password"
+              class="mb-2 block text-base font-semibold text-slate-800"
+              >Password</label
+            ><input
+              id="password"
+              type="password"
+              placeholder="Enter Password"
+              class="input input-bordered h-13 w-full rounded-lg border-slate-300 bg-white"
+              required
+            />
+            <p class="mt-2 text-sm font-semibold text-violet-600">
+              Default: admin123
+            </p>
+          </div>
+          <button
+            type="submit"
+            class="btn h-13 w-full rounded-lg border-0 bg-violet-600 text-base font-bold text-white shadow-none hover:bg-violet-700"
+          >
+            Sign In
+          </button>
+        </form>
+        <div class="my-5 flex items-center gap-3 text-slate-400">
+          <div class="h-px flex-1 bg-slate-200"></div>
+          <span class="text-sm font-medium text-slate-500">OR</span>
+          <div class="h-px flex-1 bg-slate-200"></div>
+        </div>
+        <div
+          class="rounded-lg bg-slate-100 px-5 py-5 text-center text-slate-700"
+        >
+          <p class="mb-3 text-sm text-slate-500">Demo Credentials:</p>
+          <p class="text-lg">
+            <span class="font-extrabold text-slate-800">Username:</span> admin
+          </p>
+          <p class="mt-1 text-lg">
+            <span class="font-extrabold text-slate-800">Password:</span>
+            admin123
+          </p>
+        </div>
+        <p
+          id="loginError"
+          class="mt-4 text-center text-sm font-medium text-red-500"
+        ></p>
+      </div>
+    </section>
+    <section id="appPage" class="hidden">
+      <header class="border-b-2 border-violet-500 bg-white">
+        <div
+          class="mx-auto flex max-w-[1500px] flex-col gap-4 px-4 py-4 md:flex-row md:items-start md:justify-between"
+        >
+          <div
+            class="flex items-center gap-2 text-[18px] font-extrabold text-slate-900"
+          >
+            <i class="fa-brands fa-github text-[22px]"></i
+            ><span>GitHub Issues Tracker</span>
+          </div>
+          <div class="flex w-full gap-2 md:w-[260px]">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search issues..."
+              class="input input-bordered h-11 w-full rounded-lg border-2 border-blue-500 bg-white text-[16px]"
+            />
+            <button
+              id="searchBtn"
+              class="btn h-11 rounded-lg border-0 bg-violet-600 text-base font-bold text-white shadow-none hover:bg-violet-700"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="mx-auto max-w-[1280px] px-4 py-8">
+        <section class="rounded-3xl bg-white/40 p-4">
+          <div class="mb-6">
+            <button
+              class="tab-btn btn h-13 rounded-lg border border-slate-200 bg-violet-600 text-base font-bold text-white hover:bg-violet-700 active"
+              data-tab="all"
+            >
+              All
+            </button>
+            <button
+              class="tab-btn btn h-13 rounded-lg border border-slate-200 bg-slate-100 text-base font-semibold text-slate-400 hover:bg-slate-200"
+              data-tab="open"
+            >
+              Open
+            </button>
+            <button
+              class="tab-btn btn h-13 rounded-lg border border-slate-200 bg-slate-100 text-base font-semibold text-slate-400 hover:bg-slate-200"
+              data-tab="closed"
+            >
+              Closed
+            </button>
+          </div>
+          <div
+            class="mb-6 rounded-3xl border border-slate-200 bg-white px-5 py-5 shadow-sm"
+          >
+            <div
+              class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-full bg-violet-100 text-violet-600"
+                >
+                  <i class="fa-regular fa-life-ring text-xl"></i>
+                </div>
+                <div>
+                  <h2 class="text-[20px] font-extrabold text-slate-800">
+                    <span id="issueCount">0</span> Issues
+                  </h2>
+                  <p id="summaryText" class="text-base text-slate-500">
+                    Track and manage your project issues
+                  </p>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-5 text-base font-semibold text-slate-700"
+              >
+                <span class="flex items-center gap-2"
+                  ><span
+                    class="inline-block h-3 w-3 rounded-full bg-green-500"
+                  ></span
+                  >Open</span
+                ><span class="flex items-center gap-2"
+                  ><span
+                    class="inline-block h-3 w-3 rounded-full bg-violet-500"
+                  ></span
+                  >Closed</span
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            id="noticeState"
+            class="hidden rounded-3xl border border-amber-200 bg-amber-50 px-6 py-4 text-center text-amber-700"
+          ></div>
+          <div id="loader" class="hidden py-12 text-center">
+            <span
+              class="loading loading-spinner loading-lg text-violet-600"
+            ></span>
+          </div>
+          <div
+            id="emptyState"
+            class="hidden rounded-3xl bg-white px-6 py-12 text-center"
+          >
+            <h3 class="text-2xl font-extrabold text-slate-800">
+              No issues found
+            </h3>
+            <p class="mt-2 text-slate-500">
+              Try another tab or search keyword.
+            </p>
+          </div>
+          <div
+            id="issuesContainer"
+            class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
+          ></div>
+        </section>
+      </main>
+    </section>
+    <dialog id="issueModal" class="modal">
+      <div class="modal-box w-11/12 max-w-[620px] rounded-[20px] p-0">
+        <div id="modalBody" class="p-7"></div>
+        <div class="px-7 pb-7 text-right">
+          <form method="dialog">
+            <button
+              class="btn h-12 min-h-0 rounded-lg border-0 bg-violet-600 px-7 text-base font-bold text-white shadow-none hover:bg-violet-700"
+            >
+              Close
+            </button>
+          </form>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+    <script src="js/script.js"></script>
+  </body>
+</html>
